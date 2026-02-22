@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ... keep your User and Ad models as they are
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  mobile    String   @unique
+  address   String
+  email     String   @unique
+  deviceId  String   @unique
+  ads       Ad[]     // Relation to Ads
+  createdAt DateTime @default(now())
+}
+
+model Ad {
+  id          Int      @id @default(autoincrement())
+  type        String   // "TEXT", "VIDEO", or "BANNER"
+  title       String
+  description String?
+  mediaUrls   String[] // Array to store image/video links
+  whatsapp    String
+  phoneNumber String
+  startDate   DateTime
+  endDate     DateTime
+  latitude    Float
+  longitude   Float
+  radius      Float    // In meters or km
+  userId      Int
+  author      User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
